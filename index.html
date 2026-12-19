@@ -214,33 +214,51 @@ html.no-motion .marquee__track{animation:none}
 .feature__hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;white-space:nowrap;display:none}
 @media(min-width:1180px){.feature__hint{display:block}}
 
-/* ============ Index section ============ */
-#index-list{background:var(--paper)}
-.cat-line{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:12px;color:var(--muted)}
+/* ============ Index section — flowing thumbnail strip ============ */
+#index-list{background:var(--paper);padding:clamp(60px,7vw,100px) 0}
+.cat-line{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:12px;color:var(--muted)}
 .cat-line b{color:var(--ink-2);font-weight:600}
-.index__list{margin-top:34px;border-bottom:1px solid var(--line)}
-.index-row{display:grid;grid-template-columns:58px minmax(0,1fr) 180px 40px;align-items:center;gap:12px;width:100%;text-align:left;padding:19px 6px;border-top:1px solid var(--line);transition:background .35s,padding .35s var(--ease);position:relative}
-.index-row:hover{background:linear-gradient(90deg,rgba(233,212,168,.24),rgba(255,255,255,0));padding-left:16px}
-.index-row__num{font-family:var(--display);font-style:italic;font-size:17px;color:var(--gold)}
-.index-row__name{font-size:clamp(17px,1.65vw,22px);font-weight:600;letter-spacing:-.02em;display:flex;align-items:baseline;gap:12px;min-width:0}
-.index-row__name em{font-family:var(--display);font-style:italic;font-weight:400;font-size:.82em;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.index-row__cat{font-size:12px;color:var(--muted);letter-spacing:.02em}
-.index-row__arr{font-family:var(--display);font-style:italic;font-size:21px;color:var(--ink);text-align:right;transition:transform .4s var(--ease),color .3s}
-.index-row:hover .index-row__arr{transform:translate(3px,-3px);color:var(--gold)}
-.index__foot{display:flex;justify-content:space-between;align-items:center;gap:16px 20px;margin-top:22px;flex-wrap:wrap}
+.idx-strip{position:relative;margin-top:clamp(26px,3.4vw,44px)}
+.idx-strip::before,.idx-strip::after{content:'';position:absolute;top:0;bottom:0;width:clamp(22px,6vw,110px);z-index:2;pointer-events:none}
+.idx-strip::before{left:0;background:linear-gradient(90deg,var(--paper) 12%,rgba(251,249,245,0))}
+.idx-strip::after{right:0;background:linear-gradient(270deg,var(--paper) 12%,rgba(251,249,245,0))}
+.idx-viewport{overflow:hidden}
+.idx-track{display:flex;width:max-content;animation:idxFlow var(--idx-dur,116s) linear infinite;will-change:transform}
+@keyframes idxFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.idx-strip:hover .idx-track,.idx-strip:focus-within .idx-track{animation-play-state:paused}
+.idx-strip.is-offscreen .idx-track{animation-play-state:paused}
+.idx-group{--idx-gap:clamp(14px,1.9vw,24px);display:flex;align-items:flex-start;gap:var(--idx-gap);padding-right:var(--idx-gap)}
+.idx-card{flex:none;width:clamp(214px,22.5vw,304px);display:flex;flex-direction:column;text-align:left}
+.idx-card__media{position:relative;display:block;aspect-ratio:750/534;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 26px 42px -30px rgba(21,33,59,.45),0 0 0 1px rgba(21,33,59,.06);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.idx-card__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.idx-card:hover .idx-card__media,.idx-card:focus-visible .idx-card__media{transform:translateY(-5px);box-shadow:0 36px 56px -30px rgba(21,33,59,.52),0 0 0 1px rgba(168,133,75,.55)}
+.idx-card:hover .idx-card__media img,.idx-card:focus-visible .idx-card__media img{transform:scale(1.055)}
+.idx-card__num{position:absolute;left:12px;top:12px;font-family:var(--display);font-style:italic;font-size:15px;line-height:1;color:var(--ink);background:rgba(255,255,255,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 11px;border-radius:999px;box-shadow:0 8px 18px -12px rgba(21,33,59,.45)}
+.idx-card__go{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.86);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--display);font-style:italic;font-size:17px;line-height:1;box-shadow:0 8px 18px -12px rgba(21,33,59,.45);transition:background .35s,color .35s,transform .5s var(--ease)}
+.idx-card:hover .idx-card__go,.idx-card:focus-visible .idx-card__go{background:var(--ink);color:#fff;transform:rotate(8deg)}
+.idx-card__meta{display:flex;flex-direction:column;gap:3px;padding:12px 4px 0;min-width:0}
+.idx-card__cat{font-size:10.5px;letter-spacing:.1em;color:var(--gold);font-weight:600}
+.idx-card__title{font-size:clamp(15px,1.4vw,18px);font-weight:700;letter-spacing:-.025em;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx-card__title em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--muted);font-size:.86em;margin-left:5px;letter-spacing:.01em}
+.idx-foot{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,32px)}
+.idx-hint{display:none;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--gold)}
+html.no-motion .idx-hint{display:inline-flex}
 .index__note{font-size:11.5px;color:var(--muted)}
-@media(max-width:760px){
-  .index-row{grid-template-columns:34px minmax(0,1fr) 26px;padding:15px 2px;gap:8px}
-  .index-row:hover{padding-left:2px;background:none}
-  .index-row__cat{display:none}
-  .index-row__name{flex-direction:column;gap:1px;align-items:flex-start}
-  .index-row__name em{font-size:.78em;white-space:normal;overflow:visible}
-  .index-row__arr{font-size:18px}
+@media(hover:none){
+  .idx-card:hover .idx-card__media{transform:none}
+  .idx-card:hover .idx-card__media img{transform:none}
 }
-.index-preview{position:fixed;left:0;top:0;width:300px;height:214px;border-radius:16px;overflow:hidden;z-index:88;opacity:0;pointer-events:none;transition:opacity .25s ease;box-shadow:0 34px 60px -24px rgba(21,33,59,.5),0 0 0 4px rgba(255,255,255,.65);will-change:transform}
-.index-preview.on{opacity:1}
-.index-preview img{width:100%;height:100%;object-fit:cover}
-html.no-motion .index-preview{display:none}
+@media(max-width:760px){
+  .idx-strip::before,.idx-strip::after{width:22px}
+  .idx-card__go{width:30px;height:30px;font-size:15px}
+  .idx-card__num{left:10px;top:10px;font-size:13.5px;padding:6px 10px}
+}
+html.no-motion .idx-track{animation:none;padding-inline:max(48px,calc((100% - 1240px)/2))}
+html.no-motion .idx-viewport{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.no-motion .idx-viewport::-webkit-scrollbar{display:none}
+html.no-motion .idx-group[aria-hidden="true"]{display:none}
+html.no-motion .idx-group{padding-right:0}
+@media(max-width:760px){html.no-motion .idx-track{padding-inline:20px}}
 
 /* ============ Studio ============ */
 #studio{background:linear-gradient(180deg,var(--ivory) 0%,#f3ede1 55%,var(--ivory) 100%);overflow:hidden}
@@ -475,20 +493,26 @@ html.no-motion .feature__bg-num{display:none}
   </section>
 
   <!-- Index -->
-  <section class="section" id="index-list">
+  <section class="section" id="index-list" aria-labelledby="index-title">
     <div class="container">
       <div class="sec-head" data-reveal>
         <div>
           <span class="overline">Index — 19 Projects</span>
-          <h2 class="sec-title">전체 <em>19</em>건의 작업</h2>
+          <h2 class="sec-title" id="index-title">전체 <em>19</em>건의 작업</h2>
         </div>
-        <button class="btn btn--ink" id="open-index-top" type="button" aria-haspopup="dialog" aria-controls="index-modal">그리드로 전체 보기 <span class="arr">↗</span></button>
+        <button class="btn btn--ink" id="open-index-top" type="button" aria-haspopup="dialog" aria-controls="index-modal">전체 19개 보기 <span class="arr">↗</span></button>
       </div>
-      <div class="cat-line" id="cat-line"></div>
-      <div class="index__list" id="index-list-rows" data-reveal></div>
-      <div class="index__foot" data-reveal>
+    </div>
+    <div class="idx-strip" id="index-strip" data-reveal style="--rd:.08s">
+      <div class="idx-viewport" id="index-viewport" role="group" aria-label="전체 프로젝트 19선 가로 갤러리">
+        <div class="idx-track" id="index-track"></div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="idx-foot" data-reveal>
+        <span class="idx-hint">← 옆으로 넘겨 보기</span>
+        <div class="cat-line" id="cat-line"></div>
         <span class="index__note">※ 업종별 사례 일부는 디자인·기능 구현 샘플입니다.</span>
-        <button class="btn btn--ghost" id="open-index-bottom" type="button" aria-haspopup="dialog" aria-controls="index-modal">Index 전체 목록 열기</button>
       </div>
     </div>
   </section>
@@ -568,9 +592,6 @@ html.no-motion .feature__bg-num{display:none}
 <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
   <span class="dot" aria-hidden="true"></span><span class="label">모션 없이 보기</span>
 </button>
-
-<!-- Index preview -->
-<div class="index-preview" id="index-preview" aria-hidden="true"><img src="" alt=""></div>
 
 <!-- Index modal -->
 <div class="modal" id="index-modal" aria-hidden="true">
@@ -843,15 +864,45 @@ const FEATURED = PORTFOLIO.filter(p=>p.featured);
   }).join('');
 })();
 
-(function renderIndexList(){
-  const list = document.getElementById('index-list-rows');
-  if(!list) return;
-  list.innerHTML = PORTFOLIO.map((p,i)=>`<button class="index-row" type="button" data-slug="${p.slug}" data-thumb="${p.thumb}" aria-label="${p.ko} 상세 보기">
-      <span class="index-row__num">${pad2(i+1)}</span>
-      <span class="index-row__name">${p.ko}<em>${p.en}</em></span>
-      <span class="index-row__cat">${p.cat}</span>
-      <span class="index-row__arr" aria-hidden="true">↗</span>
-    </button>`).join('');
+(function renderIndexStrip(){
+  const strip = document.getElementById('index-strip');
+  const track = document.getElementById('index-track');
+  if(!strip || !track) return;
+  const card = (p, dup) => {
+    const n = pad2(PORTFOLIO.indexOf(p)+1);
+    return `<button class="idx-card" type="button" data-detail="${p.slug}" data-slug="${p.slug}" aria-label="${p.ko} 상세 보기"${dup?' tabindex="-1"':''}>
+        <span class="idx-card__media">
+          <img src="${p.thumb}" alt="" loading="lazy" decoding="async">
+          <span class="idx-card__num" aria-hidden="true">${n}</span>
+          <span class="idx-card__go" aria-hidden="true">↗</span>
+        </span>
+        <span class="idx-card__meta">
+          <span class="idx-card__cat">${p.cat}</span>
+          <span class="idx-card__title">${p.ko}<em>${p.en}</em></span>
+        </span>
+      </button>`;
+  };
+  const group = dup => `<div class="idx-group"${dup?' aria-hidden="true"':''}>` + PORTFOLIO.map(p=>card(p,dup)).join('') + '</div>';
+  track.innerHTML = group(false) + group(true);
+
+  // 흐르는 속도: 약 50px/s — 트랙 한 바퀴(그룹 한 벌) 폭에 맞춰 지속시간 계산
+  function setDuration(){
+    const g = track.querySelector('.idx-group');
+    const w = g ? g.getBoundingClientRect().width : 0;
+    if(w > 0) track.style.setProperty('--idx-dur', Math.max(30, w / 50).toFixed(1) + 's');
+  }
+  setDuration();
+  let rt = 0;
+  window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(setDuration, 160); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(setDuration);
+
+  // 화면 밖일 때는 흐름을 멈춰 GPU를 아낀다
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es=>{ es.forEach(en=>strip.classList.toggle('is-offscreen', !en.isIntersecting)); }, {rootMargin:'80px 0px'});
+    io.observe(strip);
+  }
+  // 모션을 다시 켜면 가로 스크롤 위치를 초기화해 처음부터 흐르게 한다
+  window.addEventListener('mk:motion', e=>{ if(e.detail && e.detail.on){ const vp = document.getElementById('index-viewport'); if(vp) vp.scrollLeft = 0; } });
 
   const counts = {};
   PORTFOLIO.forEach(p=>{ counts[p.cat] = (counts[p.cat]||0)+1; });
@@ -936,7 +987,6 @@ let activeFilter = '전체';
 
   document.getElementById('nav-index').addEventListener('click', ()=>window.__mkModal.openIndex());
   document.getElementById('open-index-top').addEventListener('click', ()=>window.__mkModal.openIndex());
-  document.getElementById('open-index-bottom').addEventListener('click', ()=>window.__mkModal.openIndex());
   closeBtn.addEventListener('click', close);
   document.querySelector('[data-close-modal]').addEventListener('click', close);
   document.getElementById('detail-back').addEventListener('click', showGrid);
@@ -962,30 +1012,6 @@ document.addEventListener('click', e=>{
   const t = e.target.closest('[data-detail]');
   if(t && window.__mkModal){ e.preventDefault(); window.__mkModal.openDetail(t.dataset.detail); }
 });
-
-/* Index rows: hover preview + click detail */
-(function initIndexRows(){
-  const preview = document.getElementById('index-preview');
-  const previewImg = preview ? preview.querySelector('img') : null;
-  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  function getRows(){ return $$('.index-row'); }
-  getRows().forEach(row=>{
-    row.addEventListener('click', ()=>{ if(window.__mkModal) window.__mkModal.openDetail(row.dataset.slug); });
-    if(!fine || !preview) return;
-    row.addEventListener('pointerenter', ()=>{
-      if(!window.__mkMotion.on) return;
-      previewImg.src = row.dataset.thumb;
-      preview.classList.add('on');
-    });
-    row.addEventListener('pointermove', e=>{
-      if(!window.__mkMotion.on) return;
-      const x = Math.min(e.clientX + 28, window.innerWidth - 320);
-      const y = Math.max(12, Math.min(e.clientY - 107, window.innerHeight - 230));
-      preview.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    });
-    row.addEventListener('pointerleave', ()=>preview.classList.remove('on'));
-  });
-})();
 
 /* ============================================================
    Motion toggle button
