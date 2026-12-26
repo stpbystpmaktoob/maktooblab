@@ -145,6 +145,20 @@ html.no-motion .hero__actions{opacity:1!important;transform:none!important;trans
 .idx-card__type{position:absolute;right:12px;top:12px}
 .idx-card__type .ptype{box-shadow:0 8px 18px -12px rgba(21,33,59,.45)}
 .icard__meta .ptype{margin-left:auto}
+.price{margin-top:clamp(50px,7vw,90px)}
+.price__head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap}
+.price__head h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.03em;word-break:keep-all}
+.price__head p{margin:0;font-size:13px;color:var(--muted);word-break:keep-all}
+.price__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:24px}
+.price__card{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:20px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px}
+.price__name{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.price__pages{font-size:15px;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.price__won{margin-top:8px;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.15;white-space:nowrap}
+.price__won small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--ink-2)}
+.price__term{font-size:13px;color:var(--muted)}
+.price__foot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.price__foot p{margin:0;font-size:12.5px;color:var(--muted);word-break:keep-all}
+@media(max-width:760px){.price__grid{grid-template-columns:1fr}.price__card{padding:20px}}
 .modal__head p,.index__note,.modal__note,.contact__desc,.detail__row dd{word-break:keep-all}
 
 /* motion toggle */
@@ -557,7 +571,7 @@ html.no-motion .feature__bg-num{display:none}
           <p class="studio__lead">실무형 커머스·브랜드 웹 구축 — 마크툽랩</p>
           <ul class="studio__list">
             <li><span class="n">01</span><span>기획·디자인·아임웹 개발 1인 전담 — 중간 전달 없이 바로 반영</span></li>
-            <li><span class="n">02</span><span>09~22시 빠른 소통(주말·공휴일 포함), 상담 30분이면 필요한 페이지와 견적 정리</span></li>
+            <li><span class="n">02</span><span>문의는 영업일 기준 하루 안에 답장, 상담 30분이면 필요한 페이지와 견적 정리</span></li>
             <li><span class="n">03</span><span>계약 전 업종 맞춤 시안을 먼저 제안 → 마음에 들면 본제작</span></li>
             <li><span class="n">04</span><span>쇼핑몰·기업·병원·전문직·서비스업 / 모바일 반응형·SEO 기본</span></li>
             <li><span class="n">05</span><span>수정 3회 포함(계약 범위 내), 시안 확정 전 단계별 환불 기준 서면 안내</span></li>
@@ -582,6 +596,22 @@ html.no-motion .feature__bg-num{display:none}
         <li><span class="step">03</span><h4>개발·수정</h4><p>아임웹 개발과 수정 3회(계약 범위 내)를 반영합니다.</p></li>
         <li><span class="step">04</span><h4>오픈</h4><p>모바일 반응형과 SEO 기본 세팅까지 확인하고 오픈합니다.</p></li>
       </ol>
+
+      <div class="price" id="price" data-reveal>
+        <div class="price__head">
+          <h3>시작 가격과 기간</h3>
+          <p>VAT 별도 · 옵션과 페이지 수에 따라 달라져요</p>
+        </div>
+        <div class="price__grid">
+          <div class="price__card"><span class="price__name">라이트</span><span class="price__pages">1~3페이지 · 동네 가게, 랜딩</span><span class="price__won">99만 원<small>부터</small></span><span class="price__term">약 2~3주</span></div>
+          <div class="price__card"><span class="price__name">표준</span><span class="price__pages">4~7페이지 · 회사 소개, 병원</span><span class="price__won">150만 원<small>부터</small></span><span class="price__term">약 3~5주</span></div>
+          <div class="price__card"><span class="price__name">확장</span><span class="price__pages">8페이지 이상 · 쇼핑몰, 기능 추가</span><span class="price__won">250만 원<small>부터</small></span><span class="price__term">약 6~8주</span></div>
+        </div>
+        <div class="price__foot">
+          <p>영문 페이지, 예약·견적 폼 같은 옵션까지 넣은 금액은 1분 견적에서 바로 볼 수 있어요.</p>
+          <a class="btn btn--ink" href="quote/">1분 견적으로 내 가격 보기 <span class="arr">↗</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -592,7 +622,7 @@ html.no-motion .feature__bg-num{display:none}
     <div class="container contact__inner">
       <span class="overline" data-reveal>Contact</span>
       <h2 id="contact-title" data-reveal>새 전시를 <em>준비하고 있나요?</em></h2>
-      <p class="contact__desc" data-reveal>원하는 페이지를 고르면 예상 비용이 바로 나와요. 상담 30분이면 필요한 페이지와 견적을 정리해 드립니다.<br>09~22시, 주말·공휴일 포함 빠르게 답장드립니다.</p>
+      <p class="contact__desc" data-reveal>원하는 페이지를 고르면 예상 비용이 바로 나와요. 상담 30분이면 필요한 페이지와 견적을 정리해 드립니다.<br>문의는 영업일 기준 하루 안에 답장드려요.</p>
       <a class="contact__mail" href="mailto:stpbystp.maktoob@gmail.com" data-reveal>stpbystp.maktoob@gmail.com</a>
       <div class="contact__actions" data-reveal>
         <a class="btn btn--ink" href="quote/">1분 견적 보고 문의하기 <span class="arr">↗</span></a>
@@ -601,7 +631,7 @@ html.no-motion .feature__bg-num{display:none}
         <button class="btn btn--ghost" id="copy-email" type="button" data-copy="stpbystp.maktoob@gmail.com">이메일 복사</button>
       </div>
       <div class="contact__meta" data-reveal>
-        <a href="tel:+821095032905">010-9503-2905</a><i>·</i><span>09:00 – 22:00 KST</span><i>·</i><a href="https://imweb.me/expert/profile/igxqavje" target="_blank" rel="noopener">imweb.me/expert/profile/igxqavje</a>
+        <a href="tel:+821095032905">010-9503-2905</a><i>·</i><span>영업일 하루 안 답장</span><i>·</i><a href="https://imweb.me/expert/profile/igxqavje" target="_blank" rel="noopener">imweb.me/expert/profile/igxqavje</a>
       </div>
     </div>
     <footer class="footer">
