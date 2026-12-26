@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MAKTOOB LAB — 브랜드 웹사이트·홈페이지 제작 인터랙티브 포트폴리오</title>
-<meta name="description" content="마크툽랩(MAKTOOB LAB) 공식 포트폴리오. 캐스팅워크·풀케어·247시큐리티·제이무역 등 실제 운영 사이트와 업종별 홈페이지 제작 19건을 밝고 감각적인 인터랙티브 전시관으로 소개합니다. 기획·디자인·아임웹 개발 1인 전담.">
+<meta name="description" content="마크툽랩(MAKTOOB LAB) 공식 포트폴리오. 캐스팅워크·풀케어·247시큐리티·제이무역 등 실제 운영 사이트와 업종별 콘셉트 시안까지 26건의 홈페이지 작업을 소개합니다. 1분 견적 계산기로 예상 비용도 바로 확인할 수 있어요.">
 <meta name="theme-color" content="#f7f3ec">
 <meta property="og:title" content="MAKTOOB LAB — Brand Web Exhibition">
-<meta property="og:description" content="브랜드가 가장 먼저 만나는 화면을 설계합니다. 캐스팅워크·풀케어·247시큐리티·제이무역 등 19개 포트폴리오.">
+<meta property="og:description" content="브랜드가 가장 먼저 만나는 화면을 설계합니다. 캐스팅워크·풀케어·247시큐리티·제이무역 등 26개 포트폴리오와 1분 견적.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stpbystpmaktoob.github.io/maktooblab/">
 <meta property="og:image" content="https://stpbystpmaktoob.github.io/maktooblab/assets/hero-gallery.jpg">
@@ -128,6 +128,25 @@ body.ready .hero__count{opacity:1;transition-delay:.85s}
   .hero__cue{bottom:24px;width:50px;height:50px}
 }
 
+/* quote links & type badges */
+.nav__quote{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;box-shadow:0 10px 22px -12px rgba(21,33,59,.55);transition:background .3s,transform .35s var(--ease);white-space:nowrap}
+.nav__quote:hover{background:#22335a;transform:translateY(-1px)}
+.nav__quote .arr{color:var(--champagne);font-family:var(--display);font-style:italic;font-size:15px;line-height:1}
+@media(max-width:560px){.nav__right .nav__link--studio{display:none}.nav__quote{padding:8px 13px;font-size:12px}}
+.hero__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+body.ready .hero__actions{opacity:1;transform:none;transition-delay:.82s}
+html.no-motion .hero__actions{opacity:1!important;transform:none!important;transition:none!important}
+@media(max-width:760px){.hero__actions{margin-top:26px}.hero__actions .btn{padding:12px 18px}}
+.ptype{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.2;white-space:nowrap;word-break:keep-all}
+.ptype::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.ptype--real{background:#e8f1ea;color:#1f6a3d}
+.ptype--concept{background:#f3ece0;color:#8a6a35}
+.ptype--own{background:#e9edf5;color:#2f3f63}
+.idx-card__type{position:absolute;right:12px;top:12px}
+.idx-card__type .ptype{box-shadow:0 8px 18px -12px rgba(21,33,59,.45)}
+.icard__meta .ptype{margin-left:auto}
+.modal__head p,.index__note,.modal__note,.contact__desc,.detail__row dd{word-break:keep-all}
+
 /* motion toggle */
 .motion-toggle{position:fixed;left:22px;bottom:22px;z-index:85;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(21,33,59,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);box-shadow:0 10px 24px -14px rgba(21,33,59,.35);transition:background .3s,color .3s,border-color .3s,padding .35s var(--ease),gap .35s var(--ease);white-space:nowrap}
 .motion-toggle .label{display:inline-block;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--ease),opacity .3s}
@@ -147,7 +166,7 @@ body.ready .hero__count{opacity:1;transition-delay:.85s}
 .side-nav a:hover{color:var(--ink)}
 .side-nav a.on{color:var(--ink)}
 .side-nav a.on::after{width:28px;background:var(--gold)}
-@media(max-width:1399px){.side-nav{right:14px}.side-nav a span{display:none}}
+@media(max-width:1599px){.side-nav{right:14px}.side-nav a span{display:none}}
 @media(max-width:1180px){.side-nav{display:none}}
 
 /* ============ Reveal ============ */
@@ -442,8 +461,9 @@ html.no-motion .feature__bg-num{display:none}
     </button>
   </div>
   <div class="nav__right">
-    <a class="nav__link" href="#studio">Studio</a>
-    <a class="nav__link" href="#contact">Contact <span class="arr">↗</span></a>
+    <a class="nav__link nav__link--studio" href="#studio">Studio</a>
+    <a class="nav__link" href="#contact">Contact</a>
+    <a class="nav__quote" href="quote/">1분 견적 <span class="arr">↗</span></a>
   </div>
 </header>
 
@@ -465,11 +485,15 @@ html.no-motion .feature__bg-num{display:none}
     <h1 class="hero__title"><span class="mask"><span>MAKTOOB</span></span><span class="mask"><span><em>Lab</em></span></span></h1>
     <p class="hero__sub">브랜드가 가장 먼저 만나는 화면을 설계합니다.</p>
     <p class="hero__meta">기획 · 디자인 · 아임웹 개발 1인 전담 스튜디오</p>
+    <div class="hero__actions">
+      <a class="btn btn--ink" href="quote/">1분 견적 보기 <span class="arr">↗</span></a>
+      <a class="btn btn--ghost" href="#featured">작업 먼저 보기</a>
+    </div>
   </div>
   <a class="hero__cue" href="#featured" aria-label="아래로 스크롤해 대표 프로젝트 보기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 13l6.5 6.5L18.5 13"/></svg>
   </a>
-  <div class="hero__count" aria-hidden="true"><b>19</b>Projects<br><b>7</b>Categories</div>
+  <div class="hero__count" aria-hidden="true"><b data-count="projects">26</b>Projects<br><b data-count="cats">7</b>Categories</div>
 </section>
 
 <!-- Marquee -->
@@ -486,7 +510,7 @@ html.no-motion .feature__bg-num{display:none}
           <span class="overline">Selected Works — 01 / 04</span>
           <h2 class="sec-title">대표 프로젝트, <em>네 개의 전시장</em></h2>
         </div>
-        <p class="sec-head__desc">실제로 운영 중인 사이트부터 업종별로 완성한 작업까지. 스크롤하면 카드가 입체적으로 회전하며 다음 전시장으로 이어집니다.</p>
+        <p class="sec-head__desc">고객과 함께 만들어 지금 운영 중인 사이트 네 곳이에요. 스크롤하면 카드가 입체적으로 회전하며 다음 전시장으로 이어집니다.</p>
       </div>
     </div>
     <div class="features" id="features"></div>
@@ -497,14 +521,14 @@ html.no-motion .feature__bg-num{display:none}
     <div class="container">
       <div class="sec-head" data-reveal>
         <div>
-          <span class="overline">Index — 19 Projects</span>
-          <h2 class="sec-title" id="index-title">전체 <em>19</em>건의 작업</h2>
+          <span class="overline">Index — <span data-count="projects">26</span> Projects</span>
+          <h2 class="sec-title" id="index-title">전체 <em data-count="projects">26</em>건의 작업</h2>
         </div>
-        <button class="btn btn--ink" id="open-index-top" type="button" aria-haspopup="dialog" aria-controls="index-modal">전체 19개 보기 <span class="arr">↗</span></button>
+        <button class="btn btn--ink" id="open-index-top" type="button" aria-haspopup="dialog" aria-controls="index-modal"><span>전체 <span data-count="projects">26</span>개 보기</span> <span class="arr">↗</span></button>
       </div>
     </div>
     <div class="idx-strip" id="index-strip" data-reveal style="--rd:.08s">
-      <div class="idx-viewport" id="index-viewport" role="group" aria-label="전체 프로젝트 19선 가로 갤러리">
+      <div class="idx-viewport" id="index-viewport" role="group" aria-label="전체 프로젝트 가로 갤러리">
         <div class="idx-track" id="index-track"></div>
       </div>
     </div>
@@ -512,7 +536,7 @@ html.no-motion .feature__bg-num{display:none}
       <div class="idx-foot" data-reveal>
         <span class="idx-hint">← 옆으로 넘겨 보기</span>
         <div class="cat-line" id="cat-line"></div>
-        <span class="index__note">※ 업종별 사례 일부는 디자인·기능 구현 샘플입니다.</span>
+        <span class="index__note">※ ‘콘셉트 시안’은 가상 업체로, 실제 작업과 같은 과정으로 기획부터 오픈까지 만든 작업이에요.</span>
       </div>
     </div>
   </section>
@@ -568,10 +592,11 @@ html.no-motion .feature__bg-num{display:none}
     <div class="container contact__inner">
       <span class="overline" data-reveal>Contact</span>
       <h2 id="contact-title" data-reveal>새 전시를 <em>준비하고 있나요?</em></h2>
-      <p class="contact__desc" data-reveal>상담 30분이면 필요한 페이지와 견적을 정리해 드립니다.<br>09~22시, 주말·공휴일 포함 빠르게 답장드립니다.</p>
+      <p class="contact__desc" data-reveal>원하는 페이지를 고르면 예상 비용이 바로 나와요. 상담 30분이면 필요한 페이지와 견적을 정리해 드립니다.<br>09~22시, 주말·공휴일 포함 빠르게 답장드립니다.</p>
       <a class="contact__mail" href="mailto:stpbystp.maktoob@gmail.com" data-reveal>stpbystp.maktoob@gmail.com</a>
       <div class="contact__actions" data-reveal>
-        <a class="btn btn--ink" href="mailto:stpbystp.maktoob@gmail.com?subject=MAKTOOB%20LAB%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">이메일로 문의하기 <span class="arr">↗</span></a>
+        <a class="btn btn--ink" href="quote/">1분 견적 보고 문의하기 <span class="arr">↗</span></a>
+        <a class="btn btn--ghost" href="mailto:stpbystp.maktoob@gmail.com?subject=MAKTOOB%20LAB%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">이메일로 문의하기 <span class="arr">↗</span></a>
         <a class="btn btn--ghost" href="https://imweb.me/expert/profile/igxqavje" target="_blank" rel="noopener">아임웹 프로필 보기 <span class="arr">↗</span></a>
         <button class="btn btn--ghost" id="copy-email" type="button" data-copy="stpbystp.maktoob@gmail.com">이메일 복사</button>
       </div>
@@ -605,12 +630,12 @@ html.no-motion .feature__bg-num{display:none}
       <div class="modal__inner">
         <div id="modal-grid-view">
           <div class="modal__head">
-            <h2 id="modal-title">Index <em>— 19 Projects</em></h2>
-            <p>실제 운영 중인 사이트와 업종별 홈페이지 제작 작업을 한곳에 모았습니다. 카테고리로 골라 보세요.</p>
+            <h2 id="modal-title">Index <em>— <span data-count="projects">26</span> Projects</em></h2>
+            <p>실제 운영 중인 사이트와 업종별 콘셉트 시안을 한곳에 모았습니다. 카테고리로 골라 보세요.</p>
           </div>
           <div class="chips" id="filter-chips" role="group" aria-label="카테고리 필터"></div>
           <div class="igrid" id="index-grid"></div>
-          <p class="modal__note">※ 업종별 사례 일부는 디자인·기능 구현 샘플입니다.</p>
+          <p class="modal__note">※ ‘콘셉트 시안’은 가상 업체로, 실제 작업과 같은 과정으로 기획부터 오픈까지 만든 작업이에요.</p>
         </div>
         <div id="modal-detail-view" hidden>
           <button class="detail__back" id="detail-back" type="button"><span aria-hidden="true">←</span> Index로 돌아가기</button>
@@ -619,17 +644,18 @@ html.no-motion .feature__bg-num{display:none}
               <div class="detail__media"><img id="detail-media-img" src="" alt=""></div>
             </div>
             <div class="detail__right">
-              <div class="detail__meta"><span class="feature__num" id="detail-num">01</span><span class="chip" id="detail-cat">카테고리</span></div>
+              <div class="detail__meta"><span class="feature__num" id="detail-num">01</span><span class="chip" id="detail-cat">카테고리</span><span class="ptype" id="detail-type" hidden></span></div>
               <h2 class="detail__title"><span id="detail-ko">프로젝트</span><em id="detail-en">PROJECT</em></h2>
               <p class="detail__desc" id="detail-desc"></p>
               <div class="tags" id="detail-tags"></div>
               <div class="detail__links">
-                <a class="btn btn--ink" id="detail-live" href="#" target="_blank" rel="noopener">라이브 사이트 <span class="arr">↗</span></a>
-                <a class="btn btn--ghost" href="https://imweb.me/expert/profile/igxqavje" target="_blank" rel="noopener">아임웹 프로필에서 보기 <span class="arr">↗</span></a>
+                <a class="btn btn--ink" id="detail-live" href="https://stpbystpmaktoob.github.io/maktooblab/" target="_blank" rel="noopener">라이브 사이트 <span class="arr">↗</span></a>
+                <a class="btn btn--ghost" href="quote/">이런 사이트 견적 보기 <span class="arr">↗</span></a>
               </div>
               <dl class="detail__table">
                 <div class="detail__row"><dt>카테고리</dt><dd id="detail-cat-2"></dd></div>
-                <div class="detail__row"><dt>라이브 사이트</dt><dd><a id="detail-live-2" href="#" target="_blank" rel="noopener"></a></dd></div>
+                <div class="detail__row"><dt>구분</dt><dd id="detail-type-2"></dd></div>
+                <div class="detail__row"><dt>라이브 사이트</dt><dd><a id="detail-live-2" href="https://stpbystpmaktoob.github.io/maktooblab/" target="_blank" rel="noopener">stpbystpmaktoob.github.io/maktooblab</a></dd></div>
                 <div class="detail__row"><dt>아임웹 포트폴리오</dt><dd><a href="https://imweb.me/expert/profile/igxqavje" target="_blank" rel="noopener">imweb.me/expert/profile/igxqavje</a></dd></div>
               </dl>
             </div>
@@ -642,106 +668,142 @@ html.no-motion .feature__bg-num{display:none}
 
 <noscript>
   <div style="padding:24px;text-align:center;background:#f7f3ec;color:#15213b">
-    MAKTOOB LAB — 브랜드 웹사이트·홈페이지 제작 포트폴리오 · <a href="mailto:stpbystp.maktoob@gmail.com" style="text-decoration:underline">stpbystp.maktoob@gmail.com</a> · <a href="https://imweb.me/expert/profile/igxqavje" style="text-decoration:underline">아임웹 프로필</a>
+    MAKTOOB LAB — 브랜드 웹사이트·홈페이지 제작 포트폴리오 · <a href="quote/" style="text-decoration:underline">1분 견적</a> · <a href="mailto:stpbystp.maktoob@gmail.com" style="text-decoration:underline">stpbystp.maktoob@gmail.com</a> · <a href="https://imweb.me/expert/profile/igxqavje" style="text-decoration:underline">아임웹 프로필</a>
   </div>
 </noscript>
 
 <script>
 /* ============================================================
-   DATA — MAKTOOB LAB 포트폴리오 (2026-12-19 아임웹 프로필 기준 19건)
+   DATA — MAKTOOB LAB 포트폴리오 (2026-12-26 기준)
+   type: real = 실제 작업, concept = 콘셉트 시안(가상 업체), own = 자체 사이트
    ============================================================ */
 const PORTFOLIO = [
-  {slug:'casting-work', ko:'캐스팅워크', en:'CASTING WORK', cat:'기업·비즈니스', kind:'캐스팅 운영관리 SaaS',
+  {type:'real', slug:'casting-work', ko:'캐스팅워크', en:'CASTING WORK', cat:'기업·비즈니스', kind:'캐스팅 운영관리 SaaS',
    url:'https://castingwork.co.kr', domain:'castingwork.co.kr', thumb:'assets/thumbs/casting-work.webp',
    tags:['SaaS','B2B','스크롤 모션'], featured:true,
    blurb:'캐스팅 운영관리 SaaS ‘캐스팅워크’의 공식 웹사이트. 매칭·계약·일정·정산·자료·권리 관리까지 캐스팅 운영 전 과정을 하나의 흐름으로 연결합니다.',
    desc:'캐스팅 운영관리 SaaS ‘캐스팅워크’의 공식 웹사이트입니다. 매칭·계약·일정·정산·자료·권리 관리까지 캐스팅 운영 전 과정을 하나의 흐름으로 연결하는 서비스를 소개합니다. 문제 제기 → 솔루션 → 핵심 기능 → 5단계 워크플로우 → 도입 효과 → 무료 데모 신청 동선으로 구성했고, 스크롤 애니메이션과 반응형 레이아웃을 적용했습니다.'},
-  {slug:'pool-care', ko:'풀케어', en:'POOL CARE', cat:'기업·비즈니스', kind:'수영장 관리 전문 25년',
+  {type:'real', slug:'pool-care', ko:'풀케어', en:'POOL CARE', cat:'기업·비즈니스', kind:'수영장 관리 전문 25년',
    url:'https://poolcare123.imweb.me', domain:'poolcare123.imweb.me', thumb:'assets/thumbs/pool-care.webp',
    tags:['수영장 관리','B2B','SEO'], featured:true,
    blurb:'수영장 관리 전문 25년, 풀케어의 공식 홈페이지. 25년 현장 경험과 기술적 전문성을 투명하게 보여 주는 신뢰 중심의 구성입니다.',
    desc:'수영장 관리 전문 25년, 풀케어의 공식 홈페이지입니다. 25년 현장 경험과 기술적 전문성을 투명하게 보여 주는 신뢰 중심의 구성으로, 푸른 물을 상징하는 시원한 블루 톤에서 브랜드 정체성이 드러납니다. 수영장 상태와 기계실 관리 과정을 깔끔하게 정리해 전문 지식이 부족한 분도 쉽게 이해할 수 있고, PC·스마트폰에서 모두 자연스러운 반응형 레이아웃과 SEO를 반영했습니다. 호텔·스포츠센터·학교 등 대형 수영장을 운영하는 시설 담당자를 주요 고객으로 합니다.'},
-  {slug:'247-security', ko:'247시큐리티', en:'247 SECURITY', cat:'기업·비즈니스', kind:'하이엔드 경호 서비스',
+  {type:'real', slug:'247-security', ko:'247시큐리티', en:'247 SECURITY', cat:'기업·비즈니스', kind:'하이엔드 경호 서비스',
    url:'https://247security123.imweb.me', domain:'247security123.imweb.me', thumb:'assets/thumbs/247-security.webp',
    tags:['경호 서비스','하이엔드','반응형'], featured:true,
    blurb:'VVIP 의전과 24시간 종합 경호 솔루션을 제공하는 247시큐리티의 공식 홈페이지. 하이엔드 경호 서비스의 신뢰감을 전하는 구성을 반응형으로 구현했습니다.',
    desc:'VVIP 의전과 24시간 종합 경호 솔루션을 제공하는 247시큐리티의 공식 홈페이지입니다. 하이엔드 경호 서비스의 전문성과 신뢰감을 전하는 구성으로, 어느 화면에서나 자연스럽게 읽히는 반응형 레이아웃을 적용했습니다.'},
-  {slug:'j-trade', ko:'제이무역', en:'J-TRADE', cat:'게임·스포츠·자동차', kind:'중고차 수출·견적',
+  {type:'real', slug:'j-trade', ko:'제이무역', en:'J-TRADE', cat:'게임·스포츠·자동차', kind:'중고차 수출·견적',
    url:'https://jtrade-car.com', domain:'jtrade-car.com', thumb:'assets/thumbs/j-trade.webp',
    tags:['중고차 수출','견적 폼','전환형 랜딩'], featured:true,
    blurb:'전국 중고차 수출 전문 ‘제이무역’의 공식 웹사이트. 차량 모델·연식·연락처를 남기면 빠르게 견적을 안내하는 전환형 랜딩입니다.',
    desc:'전국 중고차 수출 전문 ‘제이무역’의 공식 웹사이트입니다. 차량 모델·연식·연락처를 남기면 빠르게 견적을 안내하는 무료 견적 폼, 실제 고객 후기, 폐차 대비 수출 비교, 진행 절차, 영상 등을 한 페이지에 담은 전환형 랜딩 사이트입니다. 모바일 반응형, SEO 구조를 적용했습니다.'},
-  {slug:'daytra', ko:'데이트라', en:'DAYTRA', cat:'뷰티·패션·생활', kind:'조명·인테리어 브랜드',
-   url:'https://daytra-3d.imweb.me', domain:'daytra-3d.imweb.me', thumb:'assets/thumbs/daytra.webp',
-   tags:['3D 제품 뷰어','조명·인테리어','인터랙션'], featured:false,
-   blurb:'스크롤하면 3D 램프가 돌아가고, 드래그로 색상과 분해를 바꿔 볼 수 있는 3D 제품 뷰어를 담은 조명 브랜드 홈페이지.',
-   desc:'스크롤하면 3D 램프가 돌아가고, 드래그로 색상을 바꾸고 분해해 볼 수 있는 3D 제품 뷰어를 담은 조명 브랜드 홈페이지입니다. 따뜻한 베이지 톤에 테라코타 램프를 중심으로 홈·3D 뷰어·스토리·문의 4개 페이지를 구성했고, 모바일에서도 같은 인터랙션이 동작합니다.'},
-  {slug:'soyadang', ko:'소야당 사주', en:'SOYADANG', cat:'기타', kind:'사주·운세 웹사이트',
-   url:'https://soyadang-saju.imweb.me', domain:'soyadang-saju.imweb.me', thumb:'assets/thumbs/soyadang.webp',
-   tags:['사주·운세','캐릭터','멀티페이지'], featured:false,
-   blurb:'웹툰 캐릭터가 오행과 사주를 풀이해 주는 사주·운세 웹사이트. 생년 입력부터 궁합 테스트까지 6개 페이지로 구성했습니다.',
-   desc:'웹툰 캐릭터가 오행과 사주를 풀이해 주는 사주·운세 웹사이트입니다. 생년 입력 후 오행 한 줄 풀이, 풀이 캐릭터 소개, 사주 풀이, 궁합 테스트, 후기, 이용 안내까지 6개 페이지를 모바일과 PC에서 모두 보기 좋게 구성했습니다.'},
-  {slug:'lineup', ko:'라인업', en:'LINEUP', cat:'뷰티·패션·생활', kind:'단체복 스튜디오',
-   url:'https://lineup-studio.imweb.me', domain:'lineup-studio.imweb.me', thumb:'assets/thumbs/lineup.webp',
-   tags:['단체복','스튜디오','커머스'], featured:false,
-   blurb:'반티·동아리 유니폼·기업 굿즈를 주문하는 단체복 스튜디오 홈페이지. 상품 상세 6개와 가이드·사례·견적까지 11개 페이지.',
-   desc:'반티·동아리 유니폼·기업 굿즈를 한 곳에서 주문하는 단체복 스튜디오 홈페이지입니다. 큼직한 산세리프 헤드라인과 오렌지 포인트의 시원한 레이아웃으로, 상품 상세 6개·제작 가이드·제작 사례·견적 문의까지 11개 페이지를 각각 독립 페이지로 구성했습니다. 모바일 반응형과 SEO 구조를 적용했습니다.'},
-  {slug:'drylab', ko:'드라이랩', en:'DRYLAB', cat:'건축·인테리어', kind:'누수탐지·설비',
-   url:'https://drylab.imweb.me', domain:'drylab.imweb.me', thumb:'assets/thumbs/drylab.webp',
-   tags:['누수탐지','설비','B2B'], featured:false,
-   blurb:'벽을 뜯기 전에 먼저 측정하는 누수탐지 전문 기업의 홈페이지. 딥 네이비와 그리드 위에 현장 사진을 크게 얹었습니다.',
-   desc:'벽을 뜯기 전에 먼저 측정하는 누수탐지 전문 기업의 홈페이지입니다. 딥 네이비와 그리드 위에 현장 사진을 크게 얹어 기술력이 한눈에 보이게 했습니다. 서비스·이용 안내·시공 사례(아파트·빌라·상가 상세)·무료 상담 신청까지 8개 페이지, 모바일 반응형 메뉴를 적용했습니다.'},
-  {slug:'biton', ko:'빛온종합사회복지관', en:'BITON WELFARE', cat:'병원·건강', kind:'사회복지관',
-   url:'https://biton-welfare.imweb.me', domain:'biton-welfare.imweb.me', thumb:'assets/thumbs/biton.webp',
-   tags:['사회복지관','공공·복지','접근성'], featured:false,
-   blurb:'아이부터 어르신까지 이웃이 함께 쓰는 사회복지관 홈페이지. 크림과 테라코타의 따뜻한 색과 큰 글씨가 특징입니다.',
-   desc:'아이부터 어르신까지 이웃이 함께 쓰는 사회복지관 홈페이지입니다. 크림과 테라코타의 따뜻한 색, 손글씨 같은 세리프 제목으로 문턱 낮은 첫인상을 만들었습니다. 기관 소개·사업 안내·소식·공지·후원·문의에 8개의 소식 상세까지 총 13개 페이지를 구성했고, 모바일에서도 큰 글씨와 쉬운 메뉴로 읽기 편하게 만들었습니다.'},
-  {slug:'hongtang', ko:'홍탕', en:'HONGTANG', cat:'음식점·레스토랑', kind:'훠궈 브랜드',
-   url:'https://hongtang-kr.imweb.me', domain:'hongtang-kr.imweb.me', thumb:'assets/thumbs/hongtang.webp',
-   tags:['훠궈','외식 브랜드','기업사이트'], featured:false,
-   blurb:'글로벌 훠궈 브랜드의 한국 법인 코퍼레이트 홈페이지. 기업소개·문화·매장·메뉴·채용·홍보센터까지 7개 페이지.',
-   desc:'글로벌 훠궈 브랜드의 한국 법인 코퍼레이트 홈페이지입니다. 레스토랑 프로모션이 아닌 기업·브랜드 중심 구조로 기업소개·기업문화·매장 안내(지도 연동)·메뉴·채용·홍보센터까지 7개 페이지를 반응형으로 설계했습니다. 시그니처 레드는 포인트로만 절제해 사용했습니다.'},
-  {slug:'taelin', ko:'태린', en:'TAELIN', cat:'뷰티·패션·생활', kind:'가방·파우치 OEM·ODM',
-   url:'https://taelin.imweb.me', domain:'taelin.imweb.me', thumb:'assets/thumbs/taelin.webp',
-   tags:['OEM·ODM','제조','B2B'], featured:false,
-   blurb:'가방·파우치·봉제류 OEM·ODM 제조 기업 홈페이지. 차콜·아이보리·웜그레이의 미니멀 럭셔리 톤으로 6개 페이지를 구성했습니다.',
-   desc:'가방·파우치·봉제류를 전문으로 제작하는 OEM·ODM 제조 기업의 홈페이지입니다. 차콜·아이보리·웜그레이의 미니멀 럭셔리 톤으로 회사소개·제품 카테고리·제조·품질 프로세스·포트폴리오·견적 문의까지 6개 페이지를 반응형으로 설계했습니다.'},
-  {slug:'saeul', ko:'새얼성형외과', en:'SAEUL', cat:'병원·건강', kind:'병원·클리닉',
-   url:'https://misarangclinic.imweb.me', domain:'misarangclinic.imweb.me', thumb:'assets/thumbs/saeul.webp',
-   tags:['병원·클리닉','성형외과','멀티페이지'], featured:false,
-   blurb:'성형외과·클리닉을 위한 멀티페이지 병원 홈페이지. 병원소개·의료진·시술안내·장비·상담까지 9개 페이지와 무드 필름을 담았습니다.',
-   desc:'성형외과·클리닉을 위한 멀티페이지 병원 홈페이지입니다. 병원소개·의료진·시술안내·시술장비·이벤트/상담까지 9개 페이지를 신뢰감 있는 톤과 여백 중심의 레이아웃으로 구성했습니다. 대표 이미지와 무드 필름, 상담 신청 동선을 반응형으로 적용했습니다.'},
-  {slug:'saegyeol', ko:'새결에너지', en:'SAEGYEOL ENERGY', cat:'기업·비즈니스', kind:'태양광·에너지',
-   url:'https://saegyeol-energy.imweb.me', domain:'saegyeol-energy.imweb.me', thumb:'assets/thumbs/saegyeol.webp',
-   tags:['태양광·에너지','B2B','시공 사례'], featured:false,
-   blurb:'태양광 발전사업·무용접 트러스·건축 외장재 시공 기업의 멀티페이지 홈페이지. 시공 실적 갤러리와 견적 문의 구조를 담았습니다.',
-   desc:'태양광 발전사업·무용접 트러스·건축 외장재·하지재 시공 기업을 위한 멀티페이지 홈페이지입니다. 시공 실적 갤러리, 사업 영역별 상세, 견적 문의 구조와 반응형 디자인을 담았습니다.'},
-  {slug:'hareum', ko:'더하름', en:'HAREUM', cat:'기업·비즈니스', kind:'지주회사·기업',
-   url:'https://thehereim.imweb.me', domain:'thehereim.imweb.me', thumb:'assets/thumbs/hareum.webp',
+  {type:'concept', slug:'ruaniel', ko:'루아니엘', en:'RUANIEL', cat:'병원·건강', kind:'성형외과 클리닉',
+   url:'https://ruaniel.pages.dev', domain:'ruaniel.pages.dev', thumb:'assets/thumbs/ruaniel.webp',
+   tags:['병원·클리닉','스크롤 장면','코드 제작'], featured:false,
+   blurb:'누드 톤 바탕에 옆얼굴 사진을 크게 써서, 상담 전에 병원 분위기부터 느끼게 한 성형외과 홈페이지. 5개 페이지.',
+   desc:'성형외과 클리닉을 위한 5페이지 홈페이지입니다. 누드 톤 바탕에 실사 옆얼굴 사진을 크게 쓰고, 스크롤하면 옆얼굴 비율이 그려지는 장면으로 첫인상을 만들었습니다. 진료 안내·병원 소개·상담 예약·오시는 길로 이어지는 동선을 PC와 휴대폰에서 모두 확인했습니다.'},
+  {type:'concept', slug:'saeul-dental', ko:'새얼치과', en:'SAEUL DENTAL', cat:'병원·건강', kind:'치과',
+   url:'https://saeul-dental.pages.dev', domain:'saeul-dental.pages.dev', thumb:'assets/thumbs/saeul-dental.webp',
+   tags:['치과','진료 예약','코드 제작'], featured:false,
+   blurb:'진료 시간과 전문의 1:1 진료를 첫 화면에 두어, 바로 상담 예약으로 이어지게 한 치과 홈페이지. 6개 페이지.',
+   desc:'동네 치과를 위한 6페이지 홈페이지입니다. 첫 화면에 진료 시간 카드를 두고, 전문의 1:1 진료·CT 진단·멸균 관리 세 가지 약속과 진료 과목 카드, 첫 방문 4단계 안내로 상담 예약까지 이어지게 했습니다. 흰 바탕에 짙은 녹색을 써서 깨끗하고 믿음직한 인상으로 정리했습니다.'},
+  {type:'concept', slug:'ieum-holdings', ko:'이음홀딩스', en:'IEUM HOLDINGS', cat:'기업·비즈니스', kind:'지주회사·기업',
+   url:'https://thehereim.imweb.me', domain:'thehereim.imweb.me', thumb:'assets/thumbs/ieum-holdings.webp',
    tags:['지주회사','기업','IR'], featured:false,
-   blurb:'제조·유통·서비스를 운영하는 지주회사의 기업 홈페이지. 사업영역과 IR·소식, 신뢰 지표를 첫 화면에서 보여줍니다.',
-   desc:'제조·유통·서비스 세 개 사업을 운영하는 지주회사의 기업 홈페이지입니다. 사업영역과 IR·소식을 한눈에 정리하고, 첫 화면에서 신뢰 지표(자회사·임직원·업력·물류 거점)를 바로 보여주도록 구성했습니다. 네이비 톤의 절제된 레이아웃, 모바일 반응형.'},
-  {slug:'seorin', ko:'서린', en:'SEORIN', cat:'기업·비즈니스', kind:'와이너리·주류 브랜드',
-   url:'https://seorin-winery.pages.dev', domain:'seorin-winery.pages.dev', thumb:'assets/thumbs/seorin.webp',
-   tags:['와이너리','브랜드','예약 인터랙션'], featured:false,
-   blurb:'영동 에스테이트 와이너리 브랜드 사이트. 새벽 포도밭 히어로와 세리프 타이포그래피로 와인의 시간과 품격을 전합니다.',
-   desc:'영동 에스테이트 와이너리 브랜드 사이트입니다. 새벽 포도밭 히어로와 차분한 세리프 타이포그래피로 와인의 시간과 품격을 전달합니다. 홈·스토리·와인 컬렉션·테이스팅 예약·저널 5개 페이지로 구성했고, 와인 필터와 예약 요약 인터랙션을 담았습니다. PC·모바일 반응형, SEO 구조를 적용했습니다.'},
-  {slug:'radipoly', ko:'라디폴리', en:'RADIPOLY', cat:'기업·비즈니스', kind:'화학·원료 유통',
+   blurb:'제조·유통·서비스를 운영하는 지주회사의 기업 홈페이지. 사업 영역부터 한눈에 보이게 정리했습니다.',
+   desc:'제조·유통·서비스 세 개 사업을 운영하는 지주회사의 기업 홈페이지입니다. 스크롤하면 공장·물류·서비스 사진이 이어지며 사업 영역이 한눈에 보이고, 그룹 소개·사업영역·공시와 소식·문의 페이지로 구성했습니다. 네이비 톤의 절제된 레이아웃, 모바일 반응형.'},
+  {type:'concept', slug:'radipoly', ko:'라디폴리', en:'RADIPOLY', cat:'기업·비즈니스', kind:'화학·원료 유통',
    url:'https://polychem.imweb.me', domain:'polychem.imweb.me', thumb:'assets/thumbs/radipoly.webp',
    tags:['화학·원료','유통','B2B'], featured:false,
    blurb:'폴리올레핀·ABS·엔지니어링 플라스틱 원료 유통 기업 홈페이지. 페이퍼톤 배경과 오렌지 포인트의 좌우 분할 히어로가 특징입니다.',
    desc:'폴리올레핀·ABS·엔지니어링 플라스틱 등 원료를 공급하는 유통사의 기업 홈페이지입니다. 페이퍼톤 배경에 오렌지 포인트를 얹고, 좌우 분할 히어로로 취급 제품과 견적 문의 동선을 첫 화면에서 바로 보여줍니다. 5개 페이지, 모바일 반응형.'},
-  {slug:'splat-parade', ko:'스플랫 퍼레이드', en:'SPLAT PARADE', cat:'뷰티·패션·생활', kind:'일러스트 굿즈샵',
+  {type:'concept', slug:'siseon', ko:'시선연구소', en:'SISEON LAB', cat:'기업·비즈니스', kind:'영상·마케팅 회사',
+   url:'https://kacinc.imweb.me', domain:'kacinc.imweb.me', thumb:'assets/thumbs/siseon.webp',
+   tags:['마케팅','영상','아임웹'], featured:false,
+   blurb:'영상 회사답게 어두운 화면에 촬영 중인 카메라 장면과 결과 사례를 크게 보여주는 마케팅 회사 홈페이지.',
+   desc:'영상·마케팅 회사를 위한 홈페이지입니다. 어두운 화면에 촬영 중인 카메라 화면 같은 첫 장면을 두고, 기획·촬영·운영으로 이어지는 작업 방식과 결과 사례를 크게 보여줍니다. 아임웹 코드 위젯으로 만들었고 모바일 반응형을 적용했습니다.'},
+  {type:'concept', slug:'kwaechong-air', ko:'쾌청에어', en:'KWAECHONG AIR', cat:'뷰티·패션·생활', kind:'에어컨 청소',
+   url:'https://kwaechongair.imweb.me', domain:'kwaechongair.imweb.me', thumb:'assets/thumbs/kwaechong-air.webp',
+   tags:['생활 서비스','상담 신청','아임웹'], featured:false,
+   blurb:'동네 에어컨 청소 서비스라 상담 신청 버튼을 첫 화면에서 바로 누를 수 있게 한 홈페이지.',
+   desc:'동네 에어컨 청소 서비스를 위한 홈페이지입니다. 첫 화면에서 바로 상담을 신청할 수 있게 하고, 서비스 안내·가격·상담 신청 페이지로 손님이 궁금한 것부터 차례로 보이게 구성했습니다. 아임웹으로 만들었고 모바일 반응형을 적용했습니다.'},
+  {type:'concept', slug:'etta', ko:'에타', en:'ÉTTA', cat:'뷰티·패션·생활', kind:'패션 쇼핑몰',
+   url:'https://etta-studio.pages.dev', domain:'etta-studio.pages.dev', thumb:'assets/thumbs/etta.webp',
+   tags:['패션','쇼핑몰','룩북'], featured:false,
+   blurb:'옷보다 계절 분위기를 먼저 보여주는, 잡지 같은 첫 화면의 패션 브랜드 쇼핑몰.',
+   desc:'패션 브랜드를 위한 쇼핑몰 홈페이지입니다. 옷보다 계절 분위기를 먼저 보여주는 잡지 같은 첫 화면과 룩북, 상품 목록으로 브랜드 이미지를 살렸습니다. 코드로 직접 만들었고 모바일 반응형을 적용했습니다.'},
+  {type:'concept', slug:'lineup', ko:'라인업', en:'LINEUP', cat:'뷰티·패션·생활', kind:'단체복 스튜디오',
+   url:'https://lineup-studio.imweb.me', domain:'lineup-studio.imweb.me', thumb:'assets/thumbs/lineup.webp',
+   tags:['단체복','스튜디오','커머스'], featured:false,
+   blurb:'반티·동아리 유니폼·기업 굿즈를 주문하는 단체복 스튜디오 홈페이지. 상품 상세 6개와 가이드·사례·견적까지 11개 페이지.',
+   desc:'반티·동아리 유니폼·기업 굿즈를 한 곳에서 주문하는 단체복 스튜디오 홈페이지입니다. 큼직한 산세리프 헤드라인과 오렌지 포인트의 시원한 레이아웃으로, 상품 상세 6개·제작 가이드·제작 사례·견적 문의까지 11개 페이지를 각각 독립 페이지로 구성했습니다. 모바일 반응형과 SEO 구조를 적용했습니다.'},
+  {type:'concept', slug:'harusum', ko:'하루숨 필라테스', en:'HARUSUM PILATES', cat:'게임·스포츠·자동차', kind:'필라테스 스튜디오',
+   url:'https://harusum-pilates.pages.dev', domain:'harusum-pilates.pages.dev', thumb:'assets/thumbs/harusum.webp',
+   tags:['필라테스','첫 방문 예약','코드 제작'], featured:false,
+   blurb:'처음 오는 분이 무엇을 하게 되는지 첫 화면에서 바로 알 수 있게 한 필라테스 스튜디오 홈페이지. 8개 페이지.',
+   desc:'동네 필라테스 스튜디오를 위한 8페이지 홈페이지입니다. 숨 쉬는 리듬에 맞춰 움직이는 첫 장면으로 분위기를 만들고, 수업 안내·강사 소개·첫 방문 예약으로 처음 오는 분이 무엇을 하게 되는지 바로 알 수 있게 했습니다.'},
+  {type:'concept', slug:'jeongdo', ko:'정도 파트너스', en:'JEONGDO PARTNERS', cat:'기업·비즈니스', kind:'세무·법무 사무소',
+   url:'https://jeongdo-partners.pages.dev', domain:'jeongdo-partners.pages.dev', thumb:'assets/thumbs/jeongdo.webp',
+   tags:['세무·법무','전문직','초기 상담'], featured:false,
+   blurb:'세무와 법무를 한곳에서 상담받는다는 점을 첫 문장으로 정한 전문직 사무소 홈페이지. 5개 페이지.',
+   desc:'세무·법무 사무소를 위한 5페이지 홈페이지입니다. 세무와 법무를 한곳에서 상담받는다는 점을 첫 문장으로 정하고, 분야 안내와 초기 상담 신청으로 이어지게 했습니다. 코드로 직접 만들었고 모바일 반응형을 적용했습니다.'},
+  {type:'concept', slug:'biton', ko:'빛온종합사회복지관', en:'BITON WELFARE', cat:'병원·건강', kind:'사회복지관',
+   url:'https://biton-welfare.imweb.me', domain:'biton-welfare.imweb.me', thumb:'assets/thumbs/biton.webp',
+   tags:['사회복지관','공공·복지','접근성'], featured:false,
+   blurb:'아이부터 어르신까지 이웃이 함께 쓰는 사회복지관 홈페이지. 크림과 테라코타의 따뜻한 색과 큰 글씨가 특징입니다.',
+   desc:'아이부터 어르신까지 이웃이 함께 쓰는 사회복지관 홈페이지입니다. 크림과 테라코타의 따뜻한 색, 손글씨 같은 세리프 제목으로 문턱 낮은 첫인상을 만들었습니다. 기관 소개·사업 안내·소식·공지·후원·문의에 8개의 소식 상세까지 총 13개 페이지를 구성했고, 모바일에서도 큰 글씨와 쉬운 메뉴로 읽기 편하게 만들었습니다.'},
+  {type:'concept', slug:'hongtang', ko:'홍탕', en:'HONGTANG', cat:'음식점·레스토랑', kind:'훠궈 브랜드',
+   url:'https://hongtang-kr.imweb.me', domain:'hongtang-kr.imweb.me', thumb:'assets/thumbs/hongtang.webp',
+   tags:['훠궈','외식 브랜드','기업사이트'], featured:false,
+   blurb:'훠궈 외식 브랜드의 기업 홈페이지. 기업소개·문화·매장·메뉴·채용·홍보센터까지 7개 페이지.',
+   desc:'훠궈 외식 브랜드의 기업 홈페이지입니다. 김이 오르는 냄비 사진으로 첫 화면을 채우고, 기업·브랜드 중심 구조로 기업소개·기업문화·매장 안내(지도 연동)·메뉴·채용·홍보센터까지 7개 페이지를 반응형으로 설계했습니다. 시그니처 레드는 포인트로만 절제해 사용했습니다.'},
+  {type:'concept', slug:'jeolgidang', ko:'절기당', en:'JEOLGIDANG', cat:'기타', kind:'사주·타로 상담소',
+   url:'https://jeolgidang.pages.dev', domain:'jeolgidang.pages.dev', thumb:'assets/thumbs/jeolgidang.webp',
+   tags:['사주·타로','상담 예약','코드 제작'], featured:false,
+   blurb:'절기마다 바뀌는 상담 안내를 첫 화면에 두고, 바로 예약으로 이어지게 한 사주·타로 상담소 홈페이지.',
+   desc:'사주·타로 상담소를 위한 홈페이지입니다. 절기마다 바뀌는 상담 안내를 첫 화면에 두고, 상담 종류 안내에서 바로 예약으로 이어지게 했습니다. 코드로 직접 만들었고 모바일 반응형을 적용했습니다.'},
+  {type:'concept', slug:'seorin', ko:'서린', en:'SEORIN', cat:'기업·비즈니스', kind:'와이너리·주류 브랜드',
+   url:'https://seorin-winery.pages.dev', domain:'seorin-winery.pages.dev', thumb:'assets/thumbs/seorin.webp',
+   tags:['와이너리','브랜드','예약 인터랙션'], featured:false,
+   blurb:'영동 에스테이트 와이너리 브랜드 사이트. 새벽 포도밭 히어로와 세리프 타이포그래피로 와인의 시간과 품격을 전합니다.',
+   desc:'영동 에스테이트 와이너리 브랜드 사이트입니다. 새벽 포도밭 히어로와 차분한 세리프 타이포그래피로 와인의 시간과 품격을 전달합니다. 홈·스토리·와인 컬렉션·테이스팅 예약·저널 5개 페이지로 구성했고, 와인 필터와 예약 요약 인터랙션을 담았습니다. PC·모바일 반응형, SEO 구조를 적용했습니다.'},
+  {type:'concept', slug:'splat-parade', ko:'스플랫 퍼레이드', en:'SPLAT PARADE', cat:'뷰티·패션·생활', kind:'일러스트 굿즈샵',
    url:'https://splat-parade.pages.dev', domain:'splat-parade.pages.dev', thumb:'assets/thumbs/splat-parade.webp',
    tags:['굿즈샵','일러스트','다국어'], featured:false,
    blurb:'서브컬처 일러스트 굿즈를 판매하는 쇼핑몰 홈페이지. 라임·블랙·화이트의 팝한 디자인과 한국어/영어 2개 언어를 지원합니다.',
    desc:'서브컬처 일러스트 굿즈를 판매하는 쇼핑몰 홈페이지입니다. 라임·블랙·화이트의 팝한 디자인으로 캐릭터와 굿즈를 한눈에 볼 수 있게 구성했습니다. 한국어/영어 2개 언어 지원, 갤러리 뷰, 캐릭터별·굿즈 종류별 카테고리 필터, 모바일 반응형 레이아웃을 적용했습니다.'},
-  {slug:'maktooblab-brand', ko:'MAKTOOB LAB 브랜드', en:'BRAND SITE', cat:'기업·비즈니스', kind:'브랜드 포트폴리오',
+  {type:'concept', slug:'daytra', ko:'데이트라', en:'DAYTRA', cat:'뷰티·패션·생활', kind:'조명·인테리어 브랜드',
+   url:'https://daytra-3d.imweb.me', domain:'daytra-3d.imweb.me', thumb:'assets/thumbs/daytra.webp',
+   tags:['3D 제품 뷰어','조명·인테리어','인터랙션'], featured:false,
+   blurb:'스크롤하면 3D 램프가 돌아가고, 드래그로 색상과 분해를 바꿔 볼 수 있는 3D 제품 뷰어를 담은 조명 브랜드 홈페이지.',
+   desc:'스크롤하면 3D 램프가 돌아가고, 드래그로 색상을 바꾸고 분해해 볼 수 있는 3D 제품 뷰어를 담은 조명 브랜드 홈페이지입니다. 따뜻한 베이지 톤에 테라코타 램프를 중심으로 홈·3D 뷰어·스토리·문의 4개 페이지를 구성했고, 모바일에서도 같은 인터랙션이 동작합니다.'},
+  {type:'concept', slug:'soyadang', ko:'소야당 사주', en:'SOYADANG', cat:'기타', kind:'사주·운세 웹사이트',
+   url:'https://soyadang-saju.imweb.me', domain:'soyadang-saju.imweb.me', thumb:'assets/thumbs/soyadang.webp',
+   tags:['사주·운세','캐릭터','멀티페이지'], featured:false,
+   blurb:'웹툰 캐릭터가 오행과 사주를 풀이해 주는 사주·운세 웹사이트. 생년 입력부터 궁합 테스트까지 6개 페이지로 구성했습니다.',
+   desc:'웹툰 캐릭터가 오행과 사주를 풀이해 주는 사주·운세 웹사이트입니다. 생년 입력 후 오행 한 줄 풀이, 풀이 캐릭터 소개, 사주 풀이, 궁합 테스트, 후기, 이용 안내까지 6개 페이지를 모바일과 PC에서 모두 보기 좋게 구성했습니다.'},
+  {type:'concept', slug:'drylab', ko:'드라이랩', en:'DRYLAB', cat:'건축·인테리어', kind:'누수탐지·설비',
+   url:'https://drylab.imweb.me', domain:'drylab.imweb.me', thumb:'assets/thumbs/drylab.webp',
+   tags:['누수탐지','설비','B2B'], featured:false,
+   blurb:'벽을 뜯기 전에 먼저 측정하는 누수탐지 전문 기업의 홈페이지. 딥 네이비와 그리드 위에 현장 사진을 크게 얹었습니다.',
+   desc:'벽을 뜯기 전에 먼저 측정하는 누수탐지 전문 기업의 홈페이지입니다. 딥 네이비와 그리드 위에 현장 사진을 크게 얹어 기술력이 한눈에 보이게 했습니다. 서비스·이용 안내·시공 사례(아파트·빌라·상가 상세)·무료 상담 신청까지 8개 페이지, 모바일 반응형 메뉴를 적용했습니다.'},
+  {type:'concept', slug:'taelin', ko:'태린', en:'TAELIN', cat:'뷰티·패션·생활', kind:'가방·파우치 OEM·ODM',
+   url:'https://taelin.imweb.me', domain:'taelin.imweb.me', thumb:'assets/thumbs/taelin.webp',
+   tags:['OEM·ODM','제조','B2B'], featured:false,
+   blurb:'가방·파우치·봉제류 OEM·ODM 제조 기업 홈페이지. 차콜·아이보리·웜그레이의 미니멀 럭셔리 톤으로 6개 페이지를 구성했습니다.',
+   desc:'가방·파우치·봉제류를 전문으로 제작하는 OEM·ODM 제조 기업의 홈페이지입니다. 차콜·아이보리·웜그레이의 미니멀 럭셔리 톤으로 회사소개·제품 카테고리·제조·품질 프로세스·포트폴리오·견적 문의까지 6개 페이지를 반응형으로 설계했습니다.'},
+  {type:'concept', slug:'saegyeol', ko:'새결에너지', en:'SAEGYEOL ENERGY', cat:'기업·비즈니스', kind:'태양광·에너지',
+   url:'https://saegyeol-energy.imweb.me', domain:'saegyeol-energy.imweb.me', thumb:'assets/thumbs/saegyeol.webp',
+   tags:['태양광·에너지','B2B','시공 사례'], featured:false,
+   blurb:'태양광 발전사업·무용접 트러스·건축 외장재 시공 기업의 멀티페이지 홈페이지. 시공 실적 갤러리와 견적 문의 구조를 담았습니다.',
+   desc:'태양광 발전사업·무용접 트러스·건축 외장재·하지재 시공 기업을 위한 멀티페이지 홈페이지입니다. 시공 실적 갤러리, 사업 영역별 상세, 견적 문의 구조와 반응형 디자인을 담았습니다.'},
+  {type:'own', slug:'maktooblab-brand', ko:'MAKTOOB LAB 브랜드', en:'BRAND SITE', cat:'기업·비즈니스', kind:'브랜드 포트폴리오',
    url:'https://maktooblab-studio.imweb.me', domain:'maktooblab-studio.imweb.me', thumb:'assets/thumbs/maktooblab-brand.webp',
    tags:['브랜드','포트폴리오','아임웹'], featured:false,
    blurb:'마크툽랩(MAKTOOB LAB)의 웹 디렉팅 포트폴리오 사이트. 첫 화면부터 문의 버튼까지 하나의 흐름으로 설계한 7페이지입니다.',
    desc:'마크툽랩(MAKTOOB LAB)의 웹 디렉팅 포트폴리오 사이트입니다. 방문자가 처음 만나는 첫 화면부터 문의 버튼까지 하나의 흐름으로 설계했고, 홈페이지 제작·브랜드 웹사이트·업종별 사이트 케이스 스터디를 소개합니다. 홈, 프로젝트 상세, 문의 페이지까지 총 7페이지로 구성했고 아임웹 디자인모드와 코드 위젯으로 직접 제작했습니다. 페이지별 한글 제목·설명과 SEO, 모바일 대응을 적용했습니다.'},
-  {slug:'maktooblab-landing', ko:'MAKTOOB LAB 랜딩', en:'LANDING', cat:'기업·비즈니스', kind:'비즈니스 랜딩페이지',
+  {type:'own', slug:'maktooblab-landing', ko:'MAKTOOB LAB 랜딩', en:'LANDING', cat:'기업·비즈니스', kind:'비즈니스 랜딩페이지',
    url:'https://maktooblab.imweb.me', domain:'maktooblab.imweb.me', thumb:'assets/thumbs/maktooblab-landing.webp',
    tags:['랜딩페이지','비즈니스','아임웹'], featured:false,
    blurb:'MAKTOOB LAB의 비즈니스 최적화 랜딩페이지. 서비스 소개부터 포트폴리오, 제작 과정, 비용 안내까지 한 페이지 흐름으로 구성했습니다.',
@@ -752,6 +814,13 @@ const CAT_ORDER = ['기업·비즈니스','뷰티·패션·생활','병원·건�
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
 const pad2 = n => String(n).padStart(2,'0');
+const TYPE_LABEL = {real:'실제 작업', concept:'콘셉트 시안', own:'자체 사이트'};
+const typeBadge = p => `<span class="ptype ptype--${p.type}">${TYPE_LABEL[p.type]}</span>`;
+(function fillCounts(){
+  const cats = new Set(PORTFOLIO.map(p=>p.cat)).size;
+  document.querySelectorAll('[data-count="projects"]').forEach(el=>el.textContent = PORTFOLIO.length);
+  document.querySelectorAll('[data-count="cats"]').forEach(el=>el.textContent = cats);
+})();
 
 /* ============================================================
    Motion preference
@@ -840,7 +909,7 @@ const FEATURED = PORTFOLIO.filter(p=>p.featured);
         <span class="feature__bg-num" aria-hidden="true">${n}</span>
         <div class="feature__grid">
           <div class="feature__info" data-reveal>
-            <div class="feature__meta"><span class="feature__num">${n}</span><span class="feature__of">/ ${total}</span><span class="chip">${p.cat}</span></div>
+            <div class="feature__meta"><span class="feature__num">${n}</span><span class="feature__of">/ ${total}</span><span class="chip">${p.cat}</span>${typeBadge(p)}</div>
             <h3 class="feature__title" id="feat-${p.slug}">${p.ko}<em>${p.en}</em></h3>
             <p class="feature__blurb">${p.blurb}</p>
             <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
@@ -874,6 +943,7 @@ const FEATURED = PORTFOLIO.filter(p=>p.featured);
         <span class="idx-card__media">
           <img src="${p.thumb}" alt="" loading="lazy" decoding="async">
           <span class="idx-card__num" aria-hidden="true">${n}</span>
+          <span class="idx-card__type">${typeBadge(p)}</span>
           <span class="idx-card__go" aria-hidden="true">↗</span>
         </span>
         <span class="idx-card__meta">
@@ -907,7 +977,7 @@ const FEATURED = PORTFOLIO.filter(p=>p.featured);
   const counts = {};
   PORTFOLIO.forEach(p=>{ counts[p.cat] = (counts[p.cat]||0)+1; });
   const catLine = document.getElementById('cat-line');
-  if(catLine) catLine.innerHTML = '<span><b>19</b> Projects</span>' + CAT_ORDER.filter(c=>counts[c]).map(c=>`<span><b>${counts[c]}</b> ${c}</span>`).join('');
+  if(catLine) catLine.innerHTML = '<span><b>'+PORTFOLIO.length+'</b> Projects</span>' + CAT_ORDER.filter(c=>counts[c]).map(c=>`<span><b>${counts[c]}</b> ${c}</span>`).join('');
 })();
 
 /* ============================================================
@@ -938,7 +1008,7 @@ let activeFilter = '전체';
       const n = pad2(PORTFOLIO.indexOf(p)+1);
       return `<button class="icard" type="button" data-slug="${p.slug}" aria-label="${p.ko} 상세 보기">
         <span class="icard__media"><img src="${p.thumb}" alt="${p.ko} ${p.en} 썸네일" loading="lazy" decoding="async"></span>
-        <span class="icard__meta"><span class="icard__num">${n}</span><span class="icard__cat">${p.cat}</span></span>
+        <span class="icard__meta"><span class="icard__num">${n}</span><span class="icard__cat">${p.cat}</span>${typeBadge(p)}</span>
         <span class="icard__title">${p.ko} <em>${p.en}</em></span>
       </button>`;
     }).join('');
@@ -959,6 +1029,8 @@ let activeFilter = '전체';
     document.getElementById('detail-en').textContent = p.en;
     document.getElementById('detail-desc').textContent = p.desc;
     document.getElementById('detail-tags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+    const dt = document.getElementById('detail-type'); dt.className = 'ptype ptype--'+p.type; dt.textContent = TYPE_LABEL[p.type]; dt.hidden = false;
+    document.getElementById('detail-type-2').textContent = p.type==='concept' ? '콘셉트 시안 (가상 업체, 실제 작업과 같은 과정으로 제작)' : TYPE_LABEL[p.type];
     const live = document.getElementById('detail-live'); live.href = p.url;
     const live2 = document.getElementById('detail-live-2'); live2.href = p.url; live2.textContent = p.url.replace(/^https?:\/\//,'');
     gridView.hidden = true; detailView.hidden = false;
