@@ -275,9 +275,9 @@ ul,ol{padding:0;list-style:none}
         <fieldset id="scale-fieldset" style="border:0;margin:0;padding:0;min-width:0">
           <legend class="sr">페이지 규모 선택</legend>
           <div class="opts" role="radiogroup" aria-labelledby="st-scale">
-            <label class="opt"><input type="radio" name="scale" value="light" checked><span class="opt__box"><span class="opt__title">1~3페이지</span><span class="opt__desc">라이트</span><span class="opt__meta">99만 원~ · 약 2~3주</span></span></label>
-            <label class="opt"><input type="radio" name="scale" value="standard"><span class="opt__box"><span class="opt__title">4~7페이지</span><span class="opt__desc">표준</span><span class="opt__meta">150만 원~ · 약 3~5주</span></span></label>
-            <label class="opt"><input type="radio" name="scale" value="expanded"><span class="opt__box"><span class="opt__title">8페이지+ 또는 기능 확장</span><span class="opt__desc">확장</span><span class="opt__meta">250만 원~ · 약 6~8주</span></span></label>
+            <label class="opt"><input type="radio" name="scale" value="light" checked><span class="opt__box"><span class="opt__title">1~3페이지</span><span class="opt__desc">라이트</span><span class="opt__meta">49만 원~ · 약 2~3주</span></span></label>
+            <label class="opt"><input type="radio" name="scale" value="standard"><span class="opt__box"><span class="opt__title">4~7페이지</span><span class="opt__desc">표준</span><span class="opt__meta">79만 원~ · 약 3~5주</span></span></label>
+            <label class="opt"><input type="radio" name="scale" value="expanded"><span class="opt__box"><span class="opt__title">8페이지+ 또는 기능 확장</span><span class="opt__desc">확장</span><span class="opt__meta">149만 원~ · 약 6~8주</span></span></label>
           </div>
         </fieldset>
       </section>
@@ -343,8 +343,8 @@ ul,ol{padding:0;list-style:none}
     <aside class="summary" id="summary" aria-label="예상 견적 요약">
       <div class="summary__card">
         <p class="summary__label">예상 견적 범위</p>
-        <p class="summary__price" id="out-price" aria-live="polite">99만 ~ 149만 원</p>
-        <p class="summary__exact" id="out-exact">990,000원 ~ 1,490,000원 · VAT 별도</p>
+        <p class="summary__price" id="out-price" aria-live="polite">49만 ~ 69만 원</p>
+        <p class="summary__exact" id="out-exact">490,000원 ~ 690,000원 · VAT 별도</p>
         <p class="summary__disc">정확한 금액은 상담 및 범위 확정 후 안내됩니다.</p>
 
         <dl class="summary__facts">
@@ -386,7 +386,7 @@ ul,ol{padding:0;list-style:none}
 <div class="mbar" id="mbar" aria-hidden="false">
   <div class="mbar__info">
     <span>예상 견적 · <span id="mbar-weeks">약 2~3주</span></span>
-    <strong id="mbar-price">99만 ~ 149만 원</strong>
+    <strong id="mbar-price">49만 ~ 69만 원</strong>
   </div>
   <a class="mbar__btn" href="#summary">요약·문의 보기</a>
 </div>
@@ -433,10 +433,10 @@ ul,ol{padding:0;list-style:none}
   };
 
   var SCALE = {
-    light:    { label:'1~3페이지', sub:'라이트', low:99,  high:149, wMin:2, wMax:3 },
-    standard: { label:'4~7페이지', sub:'표준',   low:150, high:200, wMin:3, wMax:5 },
-    expanded: { label:'8페이지+ 또는 기능 확장', sub:'확장', low:250, high:380, wMin:6, wMax:8 },
-    landing:  { label:'랜딩페이지 (단일 페이지)', sub:'랜딩', low:50, high:99, wMin:1, wMax:2 }
+    light:    { label:'1~3페이지', sub:'라이트', low:49,  high:69,  wMin:2, wMax:3 },
+    standard: { label:'4~7페이지', sub:'표준',   low:79,  high:119, wMin:3, wMax:5 },
+    expanded: { label:'8페이지+ 또는 기능 확장', sub:'확장', low:149, high:229, wMin:6, wMax:8 },
+    landing:  { label:'랜딩페이지 (단일 페이지)', sub:'랜딩', low:35, high:49, wMin:1, wMax:2 }
   };
 
   var OPTIONS = {
