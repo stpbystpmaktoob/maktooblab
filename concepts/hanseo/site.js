@@ -99,3 +99,9 @@
       f.style.display='none';var d=document.getElementById('done');d.querySelector('b').textContent=fmt(picked)+' '+slot;d.classList.add('show');});
   }
 })();
+(function(){
+  var f=document.querySelector('.hero__film'); if(!f) return;
+  var v=f.querySelector('video'), b=f.querySelector('.film-btn');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.removeAttribute('autoplay');return;}
+  b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='일시정지';b.setAttribute('aria-label','영상 멈추기');}else{v.pause();b.textContent='재생';b.setAttribute('aria-label','영상 재생');}});
+})();
