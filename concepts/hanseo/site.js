@@ -30,8 +30,8 @@
       cfg.querySelectorAll('.cfg__look').forEach(function(g){g.classList.toggle('on',g.dataset.look===st.fab);});
       cfg.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v);});
       var f=FAB[st.fab], base=st.lap==='shawl'?240:(st.btn==='6'?205:180), price=base+f[2];
-      tag.innerHTML='<i style="background-image:url(img/s-'+st.fab+'.webp)"></i><span><b>'+f[0]+'</b>'+f[1]+'</span>';
-      cfg.querySelector('#sum-name').textContent=f[0]+' · '+LAP[st.lap]+' · '+BTN[st.btn];
+      tag.innerHTML='<i style="background-image:url(img/real-'+st.fab+'.webp)"></i><span><b>'+f[0]+'</b>'+f[1]+'</span>';
+      cfg.querySelector('#sum-name').textContent=f[0]+', '+LAP[st.lap]+', '+BTN[st.btn];
       cfg.querySelector('#sum-price').innerHTML=price+'만 원부터 <small>정장 한 벌 기준</small>';
       var a=cfg.querySelector('#sum-book'); a.href='booking.html?fab='+st.fab+'&lap='+st.lap+'&btn='+st.btn;
     }
