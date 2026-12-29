@@ -11,3 +11,13 @@
 ## 배포
 
 GitHub Pages (`main` 브랜치 `/` 루트). `index.html`, `quote/index.html`, `sitemap.xml`, `assets/`만 포함합니다.
+
+## 저작권 안내 · Copyright
+
+© 2026 MAKTOOB LAB. All rights reserved.
+
+이 저장소에 있는 코드, 디자인, 문구, 이미지는 MAKTOOB LAB의 저작물입니다. 허락 없이 복제·수정·사용·배포하는 것을 금지합니다.
+
+이 저장소에는 오픈소스 라이선스가 없습니다. 공개되어 보인다고 해서 가져다 써도 된다는 뜻이 아닙니다.
+
+No license is granted. Copying, modifying, using or redistributing any part of this repository without written permission from MAKTOOB LAB is prohibited.
