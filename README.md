@@ -4,9 +4,10 @@
 
 - 라이브: https://stpbystpmaktoob.github.io/maktooblab/
 - 1분 간단 견적 확인: https://stpbystpmaktoob.github.io/maktooblab/quote/
+- 사이트맵: https://stpbystpmaktoob.github.io/maktooblab/sitemap.xml (구글 서치 콘솔에 이 주소로 제출)
 - 문의: stpbystp.maktoob@gmail.com · 010-9503-2905
 - 아임웹 프로필: https://imweb.me/expert/profile/igxqavje
 
 ## 배포
 
-GitHub Pages (`main` 브랜치 `/` 루트). `index.html`, `quote/index.html`, `assets/`만 포함합니다.
+GitHub Pages (`main` 브랜치 `/` 루트). `index.html`, `quote/index.html`, `sitemap.xml`, `assets/`만 포함합니다.
