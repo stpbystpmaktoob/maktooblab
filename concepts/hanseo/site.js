@@ -1,7 +1,10 @@
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hd=document.querySelector('.hd'), bg=document.querySelector('.burger');
-  if(bg) bg.addEventListener('click',function(){var o=hd.classList.toggle('open');bg.textContent=o?'CLOSE':'MENU';bg.setAttribute('aria-expanded',o);});
+  var bg=document.querySelector('.burger');
+  if(bg) bg.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');bg.textContent=o?'CLOSE':'MENU';bg.setAttribute('aria-expanded',o);});
+  // corner label: name of the section in view
+  var lab=document.querySelector('.c-bl'), secs=[].slice.call(document.querySelectorAll('[data-label]'));
+  if(lab&&secs.length&&'IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)lab.textContent=e.target.dataset.label;});},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(function(x){io2.observe(x);});}
 
   // photo slots: show a label while a photo has not arrived yet
   document.querySelectorAll('.ph[data-ph]').forEach(function(el){
