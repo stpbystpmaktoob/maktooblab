@@ -25,14 +25,12 @@
     var FAB={herringbone:['차콜 헤링본','울 100% · 280g',0],chalkstripe:['네이비 초크 스트라이프','울 100% · 260g',0],glencheck:['브라운 글렌 체크','울·캐시미어 · 300g',10],camel:['카멜 트윌','캐시미어 혼방 · 340g',30],barathea:['블랙 바라시아','울 100% · 270g',0]};
     var LAP={notch:'노치 라펠',peak:'피크 라펠',shawl:'숄 칼라'}, BTN={'1':'싱글 1버튼','2':'싱글 2버튼','6':'더블 6버튼'};
     var st={fab:'herringbone',lap:'notch',btn:'2'};
-    var img=cfg.querySelector('.cloth-img'), tag=cfg.querySelector('.cfg__tag');
+    var tag=cfg.querySelector('.cfg__tag');
     function render(){
-      img.setAttribute('href','img/j-'+st.fab+'.webp');
-      cfg.querySelectorAll('.jk-lapel').forEach(function(g){g.style.display=g.dataset.lapel===st.lap?'':'none';});
-      cfg.querySelectorAll('.jk-btn').forEach(function(g){g.style.display=g.dataset.btn===st.btn?'':'none';});
+      cfg.querySelectorAll('.cfg__look').forEach(function(g){g.classList.toggle('on',g.dataset.look===st.fab);});
       cfg.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v);});
       var f=FAB[st.fab], base=st.lap==='shawl'?240:(st.btn==='6'?205:180), price=base+f[2];
-      tag.innerHTML='<b>No. '+(Object.keys(FAB).indexOf(st.fab)+1)+'</b>'+f[0]+'<br>'+f[1];
+      tag.innerHTML='<i style="background-image:url(img/s-'+st.fab+'.webp)"></i><span><b>'+f[0]+'</b>'+f[1]+'</span>';
       cfg.querySelector('#sum-name').textContent=f[0]+' · '+LAP[st.lap]+' · '+BTN[st.btn];
       cfg.querySelector('#sum-price').innerHTML=price+'만 원부터 <small>정장 한 벌 기준</small>';
       var a=cfg.querySelector('#sum-book'); a.href='booking.html?fab='+st.fab+'&lap='+st.lap+'&btn='+st.btn;

@@ -342,3 +342,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .film-btn{position:absolute;right:16px;bottom:14px;z-index:2;font-size:11.5px;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.32);padding:6px 12px;border-radius:999px}
 @media (max-width:860px){.hero__film video{object-position:45% center}}
 @media (prefers-reduced-motion:reduce){.hero__film video{display:none}.film-btn{display:none}}
+
+/* v4: real photos in the cloth picker */
+.cfg__stage{background:var(--paper2);aspect-ratio:4/5}
+.cfg__look{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background-position:center 22%}
+.cfg__look.on{opacity:1}
+.cfg__tag{left:16px;right:auto;top:auto;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(241,236,228,.94);padding:10px 16px 10px 10px;color:var(--mute)}
+.cfg__tag i{width:38px;height:38px;border-radius:50%;background-size:cover;flex:none}
+.cfg__tag b{font-family:var(--ko);font-size:15px;line-height:1.4}
+@media (max-width:860px){.cfg__stage{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.cfg__look{transition:none}}
